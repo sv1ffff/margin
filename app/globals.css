@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans", ui-sans-serif, sans-serif;
+}
+
+:root {
+  --canvas: #14161b;
+  --surface: #1b1e25;
+  --raised: #22262f;
+  --ink: #edeff4;
+  --muted: #8b94a6;
+  --line: #2a2f39;
+  --accent: #c6f24e;
+  --accent-ink: #10130c;
+}
+
+[data-theme="light"] {
+  --canvas: #f5f4ef;
+  --surface: #ffffff;
+  --raised: #eeede6;
+  --ink: #14161b;
+  --muted: #5f6875;
+  --line: #dcdad0;
+  --accent: #4f7a00;
+  --accent-ink: #ffffff;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 30, "WONK" 1, "opsz" 40;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+[dir="rtl"] .serif {
+  font-family: var(--font-arabic);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.label {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tap {
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.tap:hover {
+  transform: translateY(-1px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+textarea:focus-visible,
+input:focus-visible {
+  outline: none;
+}
+
+textarea,
+input {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tap:hover {
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,8 @@
+name = "margin"
+compatibility_date = "2026-12-24"
+pages_build_output_dir = ".vercel/output/static"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "margin"
+database_id = "1c8ff4bd-2974-4dfb-bcd5-efa58727f799"
