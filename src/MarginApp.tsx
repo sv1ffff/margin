@@ -231,7 +231,7 @@ export default function MarginApp() {
                     className="tap w-full rounded-lg px-2.5 py-2 text-start"
                     style={{ background: note.id === activeId ? 'var(--raised)' : 'transparent' }}
                   >
-                    <span className="block truncate text-[12.5px]">{note.title || t('untitled')}</span>
+                    <bdi className="block truncate text-[12.5px]">{note.title || t('untitled')}</bdi>
                     <span className="block text-[10px]" style={{ color: 'var(--muted)' }}>
                       {new Date(note.updated_at).toLocaleDateString('en-GB')}
                     </span>
@@ -306,6 +306,7 @@ export default function MarginApp() {
                 )}
 
                 <input
+                  dir="auto"
                   value={title}
                   onChange={(e) => {
                     setTitle(e.target.value)
@@ -316,6 +317,7 @@ export default function MarginApp() {
                   style={{ color: 'var(--ink)' }}
                 />
                 <textarea
+                  dir="auto"
                   value={body}
                   onChange={(e) => {
                     setBody(e.target.value)
@@ -323,7 +325,7 @@ export default function MarginApp() {
                   }}
                   placeholder={t('placeholder')}
                   className="mt-3 min-h-[320px] w-full flex-1 resize-none bg-transparent text-[14px] leading-relaxed outline-none"
-                  style={{ color: 'var(--ink)' }}
+                  style={{ color: 'var(--ink)', unicodeBidi: 'plaintext' }}
                 />
                 <div className="mt-3 flex items-center justify-between border-t pt-2 text-[10px]" style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}>
                   <span>

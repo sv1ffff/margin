@@ -35,11 +35,15 @@ export default function SharePage({ params }: { params: Promise<{ code: string }
         </p>
       ) : (
         <article className="mt-8">
-          <h1 className="serif text-[30px] leading-tight">{note.title || 'Untitled'}</h1>
+          <h1 className="serif text-[30px] leading-tight" dir="auto">
+            {note.title || 'Untitled'}
+          </h1>
           <p className="mt-1 text-[10.5px]" style={{ color: 'var(--muted)' }}>
             <span dir="ltr">{new Date(note.updated_at).toLocaleString('en-GB')}</span>
           </p>
-          <div className="mt-6 whitespace-pre-wrap text-[14px] leading-relaxed">{note.body}</div>
+          <div className="mt-6 whitespace-pre-wrap text-[14px] leading-relaxed" dir="auto" style={{ unicodeBidi: 'plaintext' }}>
+            {note.body}
+          </div>
         </article>
       )}
     </div>
